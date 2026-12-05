@@ -10,56 +10,9 @@ const links = {
 };
 
 const projects = [
-  {
-    number: "01",
-    name: "VELORE",
-    type: "E-commerce experience",
-    description: "A modern storefront concept focused on product discovery, responsive layouts, and a polished shopping flow.",
-    stack: ["Next.js", "TypeScript", "TanStack Query", "Tailwind CSS"],
-    tone: "violet",
-    status: "In development",
-    repo: "https://github.com/mohsenjahangir/velore"
-  },
-  {
-    number: "02",
-    name: "Responsive E-commerce",
-    type: "Online store",
-    description: "A responsive shopping interface with product browsing and a layout designed for desktop and mobile screens.",
-    stack: ["Next.js", "TypeScript", "Tailwind CSS"],
-    tone: "blue",
-    demo: "https://responsive-e-commerce.vercel.app/",
-    repo: "https://github.com/mohsenjahangir/responsive-ecomerce"
-  },
-  {
-    number: "03",
-    name: "Online Market",
-    type: "E-commerce application",
-    description: "A React-based marketplace sample demonstrating reusable UI, product presentation, and application structure.",
-    stack: ["React", "JavaScript", "CSS"],
-    tone: "orange",
-    demo: "https://online-market-nine.vercel.app/",
-    repo: "https://github.com/mohsenjahangir/online-market"
-  },
-  {
-    number: "04",
-    name: "Weather App",
-    type: "API-driven application",
-    description: "A compact weather interface built around fetching and presenting external data in a clear, focused UI.",
-    stack: ["React", "JavaScript", "REST API"],
-    tone: "cyan",
-    demo: "https://mohsen-weather.netlify.app/",
-    repo: "https://github.com/mohsenjahangir/weather"
-  },
-  {
-    number: "05",
-    name: "Calculator",
-    type: "Interactive utility",
-    description: "A lightweight calculator project focused on interaction logic and a straightforward user experience.",
-    stack: ["React", "JavaScript", "CSS"],
-    tone: "green",
-    demo: "https://calculator-mohsen.netlify.app/",
-    repo: "https://github.com/mohsenjahangir/calculator"
-  }
+  { number: "01", name: "GameBaz", type: "Game discovery platform", description: "A game discovery experience that helps players explore titles through a clean interface, searchable content, and responsive layouts.", stack: ["React 19", "TypeScript", "Vite", "Chakra UI"], tone: "violet", demo: "https://gamebaz-pi.vercel.app/", repo: "https://github.com/mohsenjahangir/gamebaz" },
+  { number: "02", name: "Meal Tracker", type: "Nutrition tracking application", description: "A meal tracking app built with reusable React patterns, Context API, and custom hooks to make daily food logging straightforward.", stack: ["React 19", "TypeScript", "Context API", "Custom Hooks"], tone: "green", demo: "https://meal-tracker-main.vercel.app/", repo: "https://github.com/mohsenjahangir/meal-tracker-main" },
+  { number: "03", name: "VELORE", type: "Modern e-commerce experience", description: "A premium storefront concept with product discovery, responsive shopping flows, and modern data and state management.", stack: ["Next.js 15", "TypeScript", "Zustand", "TanStack Query"], tone: "blue", demo: "https://velore-ten.vercel.app/", repo: "https://github.com/mohsenjahangir/velore" }
 ];
 
 const skillGroups = [
@@ -125,14 +78,10 @@ function App() {
               <a href={links.email}><span className="mail-icon">↗</span> Email <ArrowUpRight /></a>
             </div>
           </div>
-          <div className="hero-art" aria-label="Abstract frontend development illustration">
-            <div className="art-orbit orbit-one" /><div className="art-orbit orbit-two" />
-            <div className="art-core"><span className="code-symbol">&lt;/&gt;</span><span className="core-caption">FRONTEND<br />ENGINEERING</span></div>
-            <div className="float-card card-react"><span className="react-mark">✳</span><span>React.js</span></div>
-            <div className="float-card card-ts"><b>TS</b><span>TypeScript</span></div>
-            <div className="float-card card-next"><b>N</b><span>Next.js</span></div>
-            <div className="art-coordinate">36° 17' N&nbsp; / &nbsp;59° 36' E</div>
-            <div className="art-grid" />
+          <div className="hero-art hero-photo-wrap">
+            <div className="hero-photo-frame"><img className="hero-photo" src="/mohsen-profile.webp" alt="Portrait of Mohsen Jahangiri" /></div>
+            <div className="photo-caption"><span className="status-dot" /> MOHSEN JAHANGIRI <small>FRONTEND DEVELOPER</small></div>
+            <div className="photo-index">MJ / 2026</div>
           </div>
           <div className="hero-bottom"><span>BASED IN IRAN · WORKING GLOBALLY</span><span>SCROLL TO EXPLORE ↓</span></div>
         </section>
@@ -154,7 +103,7 @@ function App() {
 
         <section className="work-section" id="work">
           <div className="section-wrap">
-            <div className="section-heading work-heading"><div><span className="section-kicker">03 / SELECTED WORK</span><h2>Things I've<br /><em>been building.</em></h2></div><p>A selection of frontend projects, from interactive utilities to complete commerce experiences. Each project is an opportunity to solve a real interface problem.</p></div>
+            <div className="section-heading work-heading"><div><span className="section-kicker">03 / SELECTED WORK</span><h2>Things I've<br /><em>been building.</em></h2></div><p>Three selected projects that demonstrate product thinking, frontend architecture, and polished user experiences.</p></div>
             <div className="project-grid">
               {projects.map((project) => (
                 <article className="project-card" key={project.number}>
