@@ -79,7 +79,7 @@ function App() {
             </div>
           </div>
           <div className="hero-art hero-photo-wrap">
-            <div className="hero-photo-frame"><img className="hero-photo" src="/mohsen-profile.webp" alt="Portrait of Mohsen Jahangiri" /></div>
+            <div className="hero-photo-frame"><img className="hero-photo" src="/mohsen-profile-original.jpg.JPG" alt="Portrait of Mohsen Jahangiri" /></div>
             <div className="photo-caption"><span className="status-dot" /> MOHSEN JAHANGIRI <small>FRONTEND DEVELOPER</small></div>
             <div className="photo-index">MJ / 2026</div>
           </div>
