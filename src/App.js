@@ -10,9 +10,9 @@ const links = {
 };
 
 const projects = [
-  { number: "01", name: "GameBaz", type: "Game discovery platform", description: "A game discovery experience that helps players explore titles through a clean interface, searchable content, and responsive layouts.", stack: ["React 19", "TypeScript", "Vite", "Chakra UI"], tone: "violet", demo: "https://gamebaz-pi.vercel.app/", repo: "https://github.com/mohsenjahangir/gamebaz" },
-  { number: "02", name: "Meal Tracker", type: "Nutrition tracking application", description: "A meal tracking app built with reusable React patterns, Context API, and custom hooks to make daily food logging straightforward.", stack: ["React 19", "TypeScript", "Context API", "Custom Hooks"], tone: "green", demo: "https://meal-tracker-main.vercel.app/", repo: "https://github.com/mohsenjahangir/meal-tracker-main" },
-  { number: "03", name: "VELORE", type: "Modern e-commerce experience", description: "A premium storefront concept with product discovery, responsive shopping flows, and modern data and state management.", stack: ["Next.js 15", "TypeScript", "Zustand", "TanStack Query"], tone: "blue", demo: "https://velore-ten.vercel.app/", repo: "https://github.com/mohsenjahangir/velore" }
+  { number: "01", name: "GameBaz", preview: "https://image.thum.io/get/width/1200/crop/760/noanimate/https://gamebaz-pi.vercel.app/", type: "Game discovery platform", description: "A game discovery experience that helps players explore titles through a clean interface, searchable content, and responsive layouts.", stack: ["React 19", "TypeScript", "Vite", "Chakra UI"], tone: "violet", demo: "https://gamebaz-pi.vercel.app/", repo: "https://github.com/mohsenjahangir/gamebaz" },
+  { number: "02", name: "Meal Tracker", preview: "https://image.thum.io/get/width/1200/crop/760/noanimate/https://meal-tracker-main.vercel.app/", type: "Nutrition tracking application", description: "A meal tracking app built with reusable React patterns, Context API, and custom hooks to make daily food logging straightforward.", stack: ["React 19", "TypeScript", "Context API", "Custom Hooks"], tone: "green", demo: "https://meal-tracker-main.vercel.app/", repo: "https://github.com/mohsenjahangir/meal-tracker-main" },
+  { number: "03", name: "VELORE", preview: "https://image.thum.io/get/width/1200/crop/760/noanimate/https://velore-ten.vercel.app/", type: "Modern e-commerce experience", description: "A premium storefront concept with product discovery, responsive shopping flows, and modern data and state management.", stack: ["Next.js 15", "TypeScript", "Zustand", "TanStack Query"], tone: "blue", demo: "https://velore-ten.vercel.app/", repo: "https://github.com/mohsenjahangir/velore" }
 ];
 
 const skillGroups = [
@@ -34,19 +34,17 @@ function LinkedinIcon() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 8.5V20M4.5 4v.1M9.5 20v-6.2c0-2.2 1.3-3.5 3.2-3.5s3.2 1.3 3.2 3.5V20M9.5 10.5V20M2.5 8.5h4M7.5 4a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /></svg>;
 }
 
-function ProjectVisual({ tone, number }) {
+function ProjectVisual({ tone, number, name, preview }) {
   return (
     <div className={"project-visual " + tone}>
+      <img
+        className="project-preview"
+        src={preview}
+        alt={name + " live project preview"}
+        loading="lazy"
+      />
+      <div className="project-image-shade" />
       <div className="visual-top"><span /><span /><span /><small>PROJECT / {number}</small></div>
-      <div className="visual-content">
-        <div className="visual-sidebar"><i /><i /><i /><i /></div>
-        <div className="visual-main">
-          <div className="visual-heading" />
-          <div className="visual-row"><b /><b /><b /></div>
-          <div className="visual-panel"><span /><span /><span /><span /></div>
-        </div>
-      </div>
-      <div className="visual-glow" />
     </div>
   );
 }
@@ -107,7 +105,7 @@ function App() {
             <div className="project-grid">
               {projects.map((project) => (
                 <article className="project-card" key={project.number}>
-                  <ProjectVisual tone={project.tone} number={project.number} />
+                  <ProjectVisual tone={project.tone} number={project.number} name={project.name} preview={project.preview} />
                   <div className="project-meta"><span>{project.type}</span><span>{project.status || "COMPLETED PROJECT"}</span></div>
                   <h3>{project.name}</h3><p>{project.description}</p>
                   <div className="tag-row project-tags">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
