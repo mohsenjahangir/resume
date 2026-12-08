@@ -10,9 +10,9 @@ const links = {
 };
 
 const projects = [
-  { number: "01", name: "GameBaz", preview: "https://image.thum.io/get/width/1200/crop/760/noanimate/https://gamebaz-pi.vercel.app/", type: "Game discovery platform", description: "A game discovery experience that helps players explore titles through a clean interface, searchable content, and responsive layouts.", stack: ["React 19", "TypeScript", "Vite", "Chakra UI"], tone: "violet", demo: "https://gamebaz-pi.vercel.app/", repo: "https://github.com/mohsenjahangir/gamebaz" },
-  { number: "02", name: "Meal Tracker", preview: "https://image.thum.io/get/width/1200/crop/760/noanimate/https://meal-tracker-main.vercel.app/", type: "Nutrition tracking application", description: "A meal tracking app built with reusable React patterns, Context API, and custom hooks to make daily food logging straightforward.", stack: ["React 19", "TypeScript", "Context API", "Custom Hooks"], tone: "green", demo: "https://meal-tracker-main.vercel.app/", repo: "https://github.com/mohsenjahangir/meal-tracker-main" },
-  { number: "03", name: "VELORE", preview: "https://image.thum.io/get/width/1200/crop/760/noanimate/https://velore-ten.vercel.app/", type: "Modern e-commerce experience", description: "A premium storefront concept with product discovery, responsive shopping flows, and modern data and state management.", stack: ["Next.js 15", "TypeScript", "Zustand", "TanStack Query"], tone: "blue", demo: "https://velore-ten.vercel.app/", repo: "https://github.com/mohsenjahangir/velore" }
+  { number: "01", name: "GameBaz", preview: "https://image.thum.io/get/maxAge/0/width/1200/crop/760/noanimate/https://gamebaz-pi.vercel.app/", type: "Game discovery platform", description: "A game discovery experience that helps players explore titles through a clean interface, searchable content, and responsive layouts.", stack: ["React 19", "TypeScript", "Vite", "Chakra UI"], tone: "violet", demo: "https://gamebaz-pi.vercel.app/", repo: "https://github.com/mohsenjahangir/gamebaz" },
+  { number: "02", name: "Meal Tracker", preview: "https://image.thum.io/get/maxAge/0/width/1200/crop/760/noanimate/https://meal-tracker-main.vercel.app/", type: "Nutrition tracking application", description: "A meal tracking app built with reusable React patterns, Context API, and custom hooks to make daily food logging straightforward.", stack: ["React 19", "TypeScript", "Context API", "Custom Hooks"], tone: "green", demo: "https://meal-tracker-main.vercel.app/", repo: "https://github.com/mohsenjahangir/meal-tracker-main" },
+  { number: "03", name: "VELORE", preview: "https://image.thum.io/get/maxAge/0/width/1200/crop/760/noanimate/https://velore-ten.vercel.app/", type: "Modern e-commerce experience", description: "A premium storefront concept with product discovery, responsive shopping flows, and modern data and state management.", stack: ["Next.js 15", "TypeScript", "Zustand", "TanStack Query"], tone: "blue", demo: "https://velore-ten.vercel.app/", repo: "https://github.com/mohsenjahangir/velore" }
 ];
 
 const skillGroups = [
@@ -43,8 +43,6 @@ function ProjectVisual({ tone, number, name, preview }) {
         alt={name + " live project preview"}
         loading="lazy"
       />
-      <div className="project-image-shade" />
-      <div className="visual-top"><span /><span /><span /><small>PROJECT / {number}</small></div>
     </div>
   );
 }
