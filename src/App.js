@@ -1,18 +1,41 @@
-import React from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import "./App.css";
 
 const links = {
   github: "https://github.com/mohsenjahangir",
   linkedin: "https://www.linkedin.com/in/mohsenjahangir/",
-  portfolio: "https://resume-mohsen.vercel.app",
-  email: "mailto:jahangirimohsen10@gmail.com",
+  email: "jahangirimohsen10@gmail.com",
   cv: "/Mohsen-Jahangiri-CV.pdf"
 };
 
 const projects = [
-  { number: "01", name: "GameBaz", preview: "https://image.thum.io/get/maxAge/0/width/1200/crop/760/noanimate/https://gamebaz-pi.vercel.app/", type: "Game discovery platform", description: "A game discovery experience that helps players explore titles through a clean interface, searchable content, and responsive layouts.", stack: ["React 19", "TypeScript", "Vite", "Chakra UI"], tone: "violet", demo: "https://gamebaz-pi.vercel.app/", repo: "https://github.com/mohsenjahangir/gamebaz" },
-  { number: "02", name: "Meal Tracker", preview: "https://image.thum.io/get/maxAge/0/width/1200/crop/760/noanimate/https://meal-tracker-main.vercel.app/", type: "Nutrition tracking application", description: "A meal tracking app built with reusable React patterns, Context API, and custom hooks to make daily food logging straightforward.", stack: ["React 19", "TypeScript", "Context API", "Custom Hooks"], tone: "green", demo: "https://meal-tracker-main.vercel.app/", repo: "https://github.com/mohsenjahangir/meal-tracker-main" },
-  { number: "03", name: "VELORE", preview: "https://image.thum.io/get/maxAge/0/width/1200/crop/760/noanimate/https://velore-ten.vercel.app/", type: "Modern e-commerce experience", description: "A premium storefront concept with product discovery, responsive shopping flows, and modern data and state management.", stack: ["Next.js 15", "TypeScript", "Zustand", "TanStack Query"], tone: "blue", demo: "https://velore-ten.vercel.app/", repo: "https://github.com/mohsenjahangir/velore" }
+  {
+    number: "01", name: "GameBaz", category: "React", type: "Game discovery platform",
+    description: "A game discovery experience with searchable content, flexible filtering, saved games, and a responsive browsing experience.",
+    stack: ["React 19", "TypeScript", "Vite", "Chakra UI"],
+    tone: "violet", demo: "https://gamebaz-pi.vercel.app/", repo: "https://github.com/mohsenjahangir/gamebaz",
+    challenge: "Make a growing game catalogue easy to explore without overwhelming the user.",
+    decisions: ["Added multi-criteria sorting and adjustable page sizes to support different browsing habits.", "Built grid and list layouts, keyboard search shortcuts, and clearer active-filter feedback.", "Added saved-game export and shareable game links to make discovery more useful beyond a single visit."],
+    highlights: ["Search and filtering", "Grid and list views", "Saved games and export", "Keyboard-friendly navigation"]
+  },
+  {
+    number: "02", name: "Meal Tracker", category: "React", type: "Nutrition tracking application",
+    description: "A meal tracking app using reusable React patterns, Context API, custom hooks, and validated API data.",
+    stack: ["React 19", "TypeScript", "Context API", "Custom Hooks"],
+    tone: "green", demo: "https://meal-tracker-main.vercel.app/", repo: "https://github.com/mohsenjahangir/meal-tracker-main",
+    challenge: "Keep everyday meal logging straightforward while handling asynchronous recipe data and persistent daily progress.",
+    decisions: ["Used a debounced search and AbortController to avoid stale recipe requests.", "Added runtime validation for API responses before treating external data as typed application data.", "Implemented reusable meal templates, configurable hydration goals, and exportable daily journals."],
+    highlights: ["Debounced recipe search", "Runtime data validation", "Meal templates", "Water and calorie goals", "CSV and JSON journal export"]
+  },
+  {
+    number: "03", name: "VELORE", category: "Next.js", type: "Modern e-commerce experience",
+    description: "A premium storefront concept with product discovery, shopping flows, and stateful cart and wishlist experiences.",
+    stack: ["Next.js", "TypeScript", "Zustand", "TanStack Query"],
+    tone: "blue", demo: "https://velore-ten.vercel.app/", repo: "https://github.com/mohsenjahangir/velore",
+    challenge: "Create a cohesive shopping journey from product discovery through cart and wishlist management.",
+    decisions: ["Added recently viewed products and product size guidance to support product evaluation.", "Made cart state more actionable with shipping progress, save-for-later, and clear-cart confirmation.", "Added export actions for cart and wishlist data."],
+    highlights: ["Product size guide", "Recently viewed products", "Shipping progress", "Save for later", "Cart and wishlist utilities"]
+  }
 ];
 
 const skillGroups = [
@@ -25,53 +48,137 @@ const skillGroups = [
 function ArrowUpRight() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M7 7h10v10" /></svg>;
 }
-
 function GithubIcon() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 6v-3.9a3.4 3.4 0 0 0-.9-2.7c3-.3 6.1-1.5 6.1-6.7a5.2 5.2 0 0 0-1.4-3.6 4.8 4.8 0 0 0-.1-3.6S17.5 1.2 14 3.6a13.2 13.2 0 0 0-7 0C3.5 1.2 2.3 1.5 2.3 1.5a4.8 4.8 0 0 0-.1 3.6A5.2 5.2 0 0 0 .8 8.7c0 5.2 3.1 6.4 6.1 6.7A3.4 3.4 0 0 0 6 18.1V22" /></svg>;
 }
-
 function LinkedinIcon() {
   return <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 8.5V20M4.5 4v.1M9.5 20v-6.2c0-2.2 1.3-3.5 3.2-3.5s3.2 1.3 3.2 3.5V20M9.5 10.5V20M2.5 8.5h4M7.5 4a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /></svg>;
 }
-
-function ProjectVisual({ tone, number, name, preview }) {
-  return (
-    <div className={"project-visual " + tone}>
-      <img
-        className="project-preview"
-        src={preview}
-        alt={name + " live project preview"}
-        loading="lazy"
-      />
-    </div>
-  );
+function ProjectVisual({ project }) {
+  return <div className={"project-visual " + project.tone}>
+    <img src={"https://image.thum.io/get/maxAge/0/width/1200/crop/760/noanimate/" + project.demo} alt={project.name + " website preview"} loading="lazy" />
+    <span className="visual-number">{project.number} / 03</span>
+    <a className="visual-open" href={project.demo} target="_blank" rel="noreferrer" aria-label={"Open " + project.name + " live website"}><ArrowUpRight /></a>
+  </div>;
 }
 
 function App() {
+  const [filter, setFilter] = useState("All");
+  const [selectedProject, setSelectedProject] = useState(null);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const [copied, setCopied] = useState(false);
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [activeSection, setActiveSection] = useState("home");
+  const [commandOpen, setCommandOpen] = useState(false);
+
+  const visibleProjects = useMemo(
+    () => filter === "All" ? projects : projects.filter(project => project.category === filter),
+    [filter]
+  );
+
+  useEffect(() => {
+    const updateProgress = () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollProgress(max > 0 ? (window.scrollY / max) * 100 : 0);
+    };
+    updateProgress();
+    window.addEventListener("scroll", updateProgress, { passive: true });
+    window.addEventListener("resize", updateProgress);
+    return () => {
+      window.removeEventListener("scroll", updateProgress);
+      window.removeEventListener("resize", updateProgress);
+    };
+  }, []);
+
+  useEffect(() => {
+    const sections = ["home", "about", "experience", "work", "skills", "contact"]
+      .map(id => document.getElementById(id)).filter(Boolean);
+    if (!("IntersectionObserver" in window)) return undefined;
+    const observer = new IntersectionObserver(entries => {
+      const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActiveSection(visible.target.id);
+    }, { rootMargin: "-25% 0px -60% 0px", threshold: [0, .2, .5] });
+    sections.forEach(section => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = event => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+        event.preventDefault();
+        setCommandOpen(value => !value);
+      }
+      if (event.key === "Escape") {
+        setSelectedProject(null);
+        setCommandOpen(false);
+        setMenuOpen(false);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, []);
+
+  useEffect(() => {
+    document.body.classList.toggle("modal-open", Boolean(selectedProject || commandOpen));
+    return () => document.body.classList.remove("modal-open");
+  }, [selectedProject, commandOpen]);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText(links.email);
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2200);
+    } catch (error) {
+      window.location.href = "mailto:" + links.email;
+    }
+  };
+
+  const closeMenu = () => setMenuOpen(false);
+  const navItems = [["about", "About"], ["experience", "Experience"], ["work", "Selected work"], ["skills", "Skills"]];
+  const commandItems = [
+    { label: "Selected work", detail: "Explore projects", href: "#work" },
+    { label: "Experience", detail: "Professional background", href: "#experience" },
+    { label: "Technical skills", detail: "Frontend toolkit", href: "#skills" },
+    { label: "Contact", detail: "Start a conversation", href: "#contact" },
+    { label: "Download résumé", detail: "PDF document", href: links.cv, external: true },
+    { label: "GitHub", detail: "Source code and repositories", href: links.github, external: true },
+    { label: "LinkedIn", detail: "Professional profile", href: links.linkedin, external: true }
+  ];
+
   return (
     <div className="site-shell">
+      <a className="skip-link" href="#main-content">Skip to content</a>
+      <div className="reading-progress" style={{ width: scrollProgress + "%" }} />
       <header className="site-header">
         <a className="brand" href="#home" aria-label="Mohsen Jahangiri home"><span className="brand-mark">M.</span><span>MOHSEN JAHANGIRI</span></a>
         <nav className="main-nav" aria-label="Main navigation">
-          <a href="#about">About</a><a href="#experience">Experience</a><a href="#work">Selected work</a><a href="#skills">Skills</a>
+          {navItems.map(([id, label]) => <a className={activeSection === id ? "active" : ""} href={"#" + id} key={id}>{label}</a>)}
         </nav>
-        <a className="header-cta" href="#contact">Let's talk <ArrowUpRight /></a>
+        <div className="header-actions">
+          <button className="command-trigger" onClick={() => setCommandOpen(true)} aria-label="Open quick navigation"><span>⌘ K</span></button>
+          <a className="header-cta" href="#contact">Let's talk <ArrowUpRight /></a>
+          <button className={"menu-toggle " + (menuOpen ? "is-open" : "")} onClick={() => setMenuOpen(value => !value)} aria-label={menuOpen ? "Close navigation" : "Open navigation"} aria-expanded={menuOpen}><span /><span /></button>
+        </div>
+        {menuOpen && <nav className="mobile-nav" aria-label="Mobile navigation">
+          {navItems.map(([id, label]) => <a href={"#" + id} key={id} onClick={closeMenu}>{label}</a>)}
+          <a href={links.cv} target="_blank" rel="noreferrer" onClick={closeMenu}>View résumé ↗</a>
+        </nav>}
       </header>
 
-      <main>
+      <main id="main-content">
         <section className="hero section-wrap" id="home">
           <div className="hero-copy">
-            <div className="eyebrow"><span className="status-dot" /> AVAILABLE FOR FRONTEND OPPORTUNITIES</div>
+            <div className="eyebrow"><span className="status-dot" /> FRONTEND DEVELOPER · REACT / NEXT.JS</div>
             <h1>Building thoughtful<br /><em>digital experiences.</em></h1>
             <p className="hero-intro">I'm Mohsen — a frontend developer focused on React, Next.js, and TypeScript. I turn complex requirements into clear, fast, and maintainable web experiences.</p>
             <div className="hero-actions">
               <a className="button button-primary" href="#work">Explore my work <ArrowUpRight /></a>
-              <a className="button button-quiet" href={links.cv} target="_blank" rel="noreferrer">View CV <ArrowUpRight /></a>
+              <a className="button button-quiet" href={links.cv} target="_blank" rel="noreferrer">View résumé <ArrowUpRight /></a>
             </div>
             <div className="hero-socials">
               <a href={links.github} target="_blank" rel="noreferrer"><GithubIcon /> GitHub <ArrowUpRight /></a>
               <a href={links.linkedin} target="_blank" rel="noreferrer"><LinkedinIcon /> LinkedIn <ArrowUpRight /></a>
-              <a href={links.email}><span className="mail-icon">↗</span> Email <ArrowUpRight /></a>
+              <button onClick={copyEmail}><span className="mail-icon">↗</span> {copied ? "Email copied!" : "Copy email"} <ArrowUpRight /></button>
             </div>
           </div>
           <div className="hero-art hero-photo-wrap">
@@ -79,13 +186,13 @@ function App() {
             <div className="photo-caption"><span className="status-dot" /> MOHSEN JAHANGIRI <small>FRONTEND DEVELOPER</small></div>
             <div className="photo-index">MJ / 2026</div>
           </div>
-          <div className="hero-bottom"><span>BASED IN IRAN · WORKING GLOBALLY</span><span>SCROLL TO EXPLORE ↓</span></div>
+          <div className="hero-bottom"><span>BASED IN IRAN · WORKING GLOBALLY</span><a href="#about">SCROLL TO EXPLORE ↓</a></div>
         </section>
 
         <section className="intro-strip" id="about">
           <div className="section-wrap intro-grid">
             <span className="section-kicker">01 / THE DEVELOPER</span>
-            <div><h2>Good interfaces are more than pixels. They're <span>clear thinking, careful engineering,</span> and details that make the experience feel effortless.</h2><p>With nearly five years of professional experience, I work across the frontend lifecycle — from component architecture and API integration to performance, accessibility, and polished responsive UI.</p></div>
+            <div><h2>Good interfaces are more than pixels. They're <span>clear thinking, careful engineering,</span> and details that make the experience feel effortless.</h2><p>With professional frontend experience, I work across the development lifecycle — from component architecture and API integration to performance, accessibility, and polished responsive UI.</p></div>
           </div>
         </section>
 
@@ -99,17 +206,18 @@ function App() {
 
         <section className="work-section" id="work">
           <div className="section-wrap">
-            <div className="section-heading work-heading"><div><span className="section-kicker">03 / SELECTED WORK</span><h2>Things I've<br /><em>been building.</em></h2></div><p>Three selected projects that demonstrate product thinking, frontend architecture, and polished user experiences.</p></div>
+            <div className="section-heading work-heading"><div><span className="section-kicker">03 / SELECTED WORK</span><h2>Things I've<br /><em>been building.</em></h2></div><p>Explore the product decisions, implementation details, and technical challenges behind each project.</p></div>
+            <div className="project-toolbar"><div className="filter-group" role="group" aria-label="Filter projects by framework">
+              {["All", "React", "Next.js"].map(option => <button key={option} className={filter === option ? "selected" : ""} onClick={() => setFilter(option)} aria-pressed={filter === option}>{option}<span>{option === "All" ? projects.length : projects.filter(project => project.category === option).length}</span></button>)}
+            </div><span className="project-count">SHOWING {visibleProjects.length} PROJECT{visibleProjects.length === 1 ? "" : "S"}</span></div>
             <div className="project-grid">
-              {projects.map((project) => (
-                <article className="project-card" key={project.number}>
-                  <ProjectVisual tone={project.tone} number={project.number} name={project.name} preview={project.preview} />
-                  <div className="project-meta"><span>{project.type}</span><span>{project.status || "COMPLETED PROJECT"}</span></div>
-                  <h3>{project.name}</h3><p>{project.description}</p>
-                  <div className="tag-row project-tags">{project.stack.map((item) => <span key={item}>{item}</span>)}</div>
-                  <div className="project-links">{project.demo ? <a href={project.demo} target="_blank" rel="noreferrer">Live demo <ArrowUpRight /></a> : <span className="project-status">Development in progress</span>}<a href={project.repo} target="_blank" rel="noreferrer">Source code <ArrowUpRight /></a></div>
-                </article>
-              ))}
+              {visibleProjects.map(project => <article className="project-card" key={project.number}>
+                <ProjectVisual project={project} />
+                <div className="project-meta"><span>{project.type}</span><span>{project.category.toUpperCase()}</span></div>
+                <h3>{project.name}</h3><p>{project.description}</p>
+                <div className="tag-row project-tags">{project.stack.map(item => <span key={item}>{item}</span>)}</div>
+                <div className="project-links"><button onClick={() => setSelectedProject(project)}>Case study <ArrowUpRight /></button><a href={project.demo} target="_blank" rel="noreferrer">Live demo <ArrowUpRight /></a><a href={project.repo} target="_blank" rel="noreferrer">Source code <ArrowUpRight /></a></div>
+              </article>)}
             </div>
             <div className="all-work-link"><a href={links.github} target="_blank" rel="noreferrer">Explore more on GitHub <ArrowUpRight /></a></div>
           </div>
@@ -117,7 +225,7 @@ function App() {
 
         <section className="section-wrap skills-section" id="skills">
           <div className="section-heading"><div><span className="section-kicker">04 / TOOLKIT</span><h2>My frontend<br /><em>toolkit.</em></h2></div><p>The tools I use to build reliable interfaces, manage application state, and collaborate effectively with product and engineering teams.</p></div>
-          <div className="skills-grid">{skillGroups.map((group, index) => <div className="skill-group" key={group.title}><span className="skill-index">0{index + 1}</span><h3>{group.title}</h3><div className="skill-list">{group.items.map((skill) => <span key={skill}>{skill}</span>)}</div></div>)}</div>
+          <div className="skills-grid">{skillGroups.map((group, index) => <div className="skill-group" key={group.title}><span className="skill-index">0{index + 1}</span><h3>{group.title}</h3><div className="skill-list">{group.items.map(skill => <span key={skill}>{skill}</span>)}</div></div>)}</div>
         </section>
 
         <section className="education-section">
@@ -125,11 +233,33 @@ function App() {
         </section>
 
         <section className="contact-section" id="contact">
-          <div className="section-wrap contact-inner"><span className="section-kicker">06 / NEXT STEP</span><p className="contact-pretitle">HAVE A PROJECT OR AN OPPORTUNITY?</p><h2>Let's build<br /><em>something useful.</em></h2><a className="button button-primary contact-button" href={links.email}>Get in touch <ArrowUpRight /></a><div className="contact-details"><a href={links.email}>jahangirimohsen10@gmail.com</a><a href="tel:+989364358506">+98 936 435 8506</a><a href={links.cv} target="_blank" rel="noreferrer">Download CV ↓</a></div></div>
+          <div className="section-wrap contact-inner"><span className="section-kicker">06 / NEXT STEP</span><p className="contact-pretitle">HAVE A PROJECT OR AN OPPORTUNITY?</p><h2>Let's build<br /><em>something useful.</em></h2><a className="button button-primary contact-button" href={"mailto:" + links.email}>Get in touch <ArrowUpRight /></a><div className="contact-details"><button onClick={copyEmail}>{copied ? "Email copied!" : links.email}</button><a href="tel:+989364358506">+98 936 435 8506</a><a href={links.cv} target="_blank" rel="noreferrer">Download résumé ↓</a></div></div>
         </section>
       </main>
 
-      <footer className="site-footer"><div className="section-wrap footer-inner"><a className="brand" href="#home"><span className="brand-mark">M.</span><span>MOHSEN JAHANGIRI</span></a><span>DESIGNED & BUILT WITH CARE · 2026</span><div><a href={links.github} target="_blank" rel="noreferrer">GITHUB <ArrowUpRight /></a><a href={links.linkedin} target="_blank" rel="noreferrer">LINKEDIN <ArrowUpRight /></a></div></div></footer>
+      <footer className="site-footer"><div className="section-wrap footer-inner"><a className="brand" href="#home"><span className="brand-mark">M.</span><span>MOHSEN JAHANGIRI</span></a><span>DESIGNED & BUILT WITH CARE · 2026</span><div><a href={links.github} target="_blank" rel="noreferrer">GITHUB <ArrowUpRight /></a><a href={links.linkedin} target="_blank" rel="noreferrer">LINKEDIN <ArrowUpRight /></a><button onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>BACK TO TOP ↑</button></div></div></footer>
+
+      {selectedProject && <div className="overlay" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setSelectedProject(null); }}>
+        <section className="case-modal" role="dialog" aria-modal="true" aria-labelledby="case-title">
+          <button className="modal-close" onClick={() => setSelectedProject(null)} aria-label="Close case study">×</button>
+          <span className="section-kicker">PROJECT CASE STUDY / {selectedProject.number}</span>
+          <p className="case-type">{selectedProject.type}</p><h2 id="case-title">{selectedProject.name}</h2>
+          <p className="case-description">{selectedProject.description}</p>
+          <div className="case-block"><h3>The challenge</h3><p>{selectedProject.challenge}</p></div>
+          <div className="case-block"><h3>Implementation & decisions</h3><ul>{selectedProject.decisions.map(item => <li key={item}>{item}</li>)}</ul></div>
+          <div className="case-block"><h3>Key features</h3><div className="case-highlights">{selectedProject.highlights.map(item => <span key={item}>{item}</span>)}</div></div>
+          <div className="tag-row case-stack">{selectedProject.stack.map(item => <span key={item}>{item}</span>)}</div>
+          <div className="case-actions"><a className="button button-primary" href={selectedProject.demo} target="_blank" rel="noreferrer">Open live project <ArrowUpRight /></a><a className="button button-quiet" href={selectedProject.repo} target="_blank" rel="noreferrer">View source code <ArrowUpRight /></a></div>
+        </section>
+      </div>}
+
+      {commandOpen && <div className="overlay command-overlay" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setCommandOpen(false); }}>
+        <section className="command-panel" role="dialog" aria-modal="true" aria-label="Quick navigation">
+          <div className="command-heading"><span>QUICK NAVIGATION</span><button onClick={() => setCommandOpen(false)}>ESC</button></div>
+          {commandItems.map(item => <a key={item.label} href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noreferrer" : undefined} onClick={() => setCommandOpen(false)}><span>{item.label}</span><small>{item.detail}</small><ArrowUpRight /></a>)}
+          <p>Press <kbd>Ctrl</kbd> + <kbd>K</kbd> or <kbd>⌘</kbd> + <kbd>K</kbd> to open this menu.</p>
+        </section>
+      </div>}
     </div>
   );
 }
