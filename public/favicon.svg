@@ -1,1 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#17191d"/><path d="M17 46V18h13c8 0 13 4 13 11 0 5-3 9-8 10l10 7H34l-9-7v7H17Zm8-14h5c3 0 5-1 5-4s-2-4-5-4h-5v8Z" fill="#f3efe6"/><path d="M45 18h4v28h-4z" fill="#b99b72"/><circle cx="47" cy="13" r="3" fill="#b99b72"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <linearGradient id="bg" x1="8" y1="4" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#18263b"/>
+      <stop offset="1" stop-color="#0b1220"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="14" y1="16" x2="51" y2="49" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#72e4d2"/>
+      <stop offset="1" stop-color="#49a8ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="17" fill="url(#bg)"/>
+  <path d="M13 48V16h8l11 17 11-17h8v32h-8V29L32 45 21 29v19h-8Z" fill="#f4f7fb"/>
+  <path d="M46 48 56 38v10H46Z" fill="url(#accent)"/>
+  <circle cx="51" cy="13" r="3" fill="#72e4d2"/>
+</svg>
