@@ -1,15 +1,19 @@
 {
-    "short_name": "AppName",
-    "name": "AppName",
-    "icons": [
-      {
-        "src": "cv2.ico",
-        "sizes": "208x208",
-        "type": "image/png"
-      }
-    ],
-    "start_url": ".",
-    "display": "fullscreen",
-    "theme_color": "#000000",
-    "background_color": "#ffffff"
-  }
+  "id": "/",
+  "name": "Mohsen Jahangiri — Frontend Developer",
+  "short_name": "Mohsen",
+  "description": "Portfolio of Mohsen Jahangiri, Frontend Developer.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0b1220",
+  "theme_color": "#0b1220",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
