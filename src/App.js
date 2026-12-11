@@ -268,7 +268,7 @@ function App() {
       {commandOpen && <div className="overlay command-overlay" role="presentation" onMouseDown={event => { if (event.target === event.currentTarget) setCommandOpen(false); }}>
         <section className="command-panel" role="dialog" aria-modal="true" aria-label="Quick navigation">
           <div className="command-heading"><span>QUICK NAVIGATION</span><button onClick={() => setCommandOpen(false)}>ESC</button></div>
-          {commandItems.map(item => <a key={item.label} href={item.href} target={item.external ? "_blank" : undefined} rel={item.external ? "noreferrer" : undefined} onClick={() => setCommandOpen(false)}><span>{item.label}</span><small>{item.detail}</small><ArrowUpRight /></a>)}
+          {commandItems.map(item => <a key={item.label} href={item.href} target={item.external ? "_blank" : undefined} rel="noreferrer" onClick={() => setCommandOpen(false)}><span>{item.label}</span><small>{item.detail}</small><ArrowUpRight /></a>)}
           <p>Press <kbd>Ctrl</kbd> + <kbd>K</kbd> or <kbd>⌘</kbd> + <kbd>K</kbd> to open this menu.</p>
         </section>
       </div>}
