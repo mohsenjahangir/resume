@@ -206,3 +206,27 @@ kbd{font-family:var(--mono);padding:3px 5px;border:1px solid var(--line);color:#
  .case-modal{padding:28px 22px}.command-panel>a{grid-template-columns:1fr 16px}.command-panel>a small{display:none}
 }
 @media(prefers-reduced-motion:reduce){.reading-progress{transition:none}}
+
+
+/* Portfolio project discovery tools */
+.project-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.project-search{display:flex;align-items:center;gap:9px;min-width:210px;flex:1;max-width:330px;height:40px;padding:0 12px;border:1px solid var(--line);background:rgba(255,255,255,.025);color:#8292a4}
+.project-search span{font-size:20px;line-height:1}
+.project-search input{width:100%;min-width:0;background:transparent;border:0;outline:0;color:var(--text);font:11px var(--sans)}
+.project-search input::placeholder{color:#718092}
+.project-toolbar-actions{display:flex;gap:7px;flex-wrap:wrap}
+.project-toolbar-actions button{height:40px;padding:0 12px;border:1px solid var(--line);background:transparent;color:#aab7c5;font:10px var(--mono);cursor:pointer}
+.project-toolbar-actions button:hover,.project-toolbar-actions button.active{border-color:rgba(131,229,220,.55);color:var(--cyan);background:rgba(131,229,220,.06)}
+.project-visual-wrap{position:relative}
+.project-save{position:absolute;right:22px;bottom:22px;z-index:2;padding:9px 12px;border:1px solid rgba(255,255,255,.22);background:rgba(9,15,22,.84);backdrop-filter:blur(12px);color:#eaf2f8;font:9px var(--mono);cursor:pointer}
+.project-save:hover,.project-save.is-saved{border-color:rgba(131,229,220,.6);color:var(--cyan)}
+.project-compare{margin-top:48px;padding:28px;border:1px solid var(--line);background:rgba(255,255,255,.025)}
+.project-compare h3{margin:10px 0 22px;font-size:22px;letter-spacing:-.04em}
+.compare-table-wrap{overflow-x:auto}
+.compare-table-wrap table{width:100%;border-collapse:collapse;min-width:600px;text-align:left}
+.compare-table-wrap th{color:#8190a0;font:9px var(--mono);letter-spacing:.1em;text-transform:uppercase}
+.compare-table-wrap td{color:#c3ced9;font-size:11px}
+.compare-table-wrap th,.compare-table-wrap td{padding:14px 12px;border-top:1px solid var(--line)}
+.compare-table-wrap td:first-child{color:var(--cyan);font-weight:700}
+.project-empty{padding:45px 20px;text-align:center;border:1px dashed var(--line);color:#91a0b0;font-size:12px}
+@media(max-width:700px){.project-search{max-width:none;flex-basis:100%}.project-toolbar-actions{width:100%}.project-toolbar-actions button{flex:1}.project-save{right:18px;bottom:18px}}
