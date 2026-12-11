@@ -56,7 +56,7 @@ function LinkedinIcon() {
 }
 function ProjectVisual({ project }) {
   return <div className={"project-visual " + project.tone}>
-    <img src={"https://image.thum.io/get/maxAge/0/width/1200/crop/760/noanimate/" + project.demo} alt={project.name + " website preview"} loading="lazy" />
+    <img src={"https://image.thum.io/get/maxAge/0/width/1600/crop/1000/noanimate/" + project.demo} alt={project.name + " website preview"} loading="lazy" />
     <span className="visual-number">{project.number} / 03</span>
     <a className="visual-open" href={project.demo} target="_blank" rel="noreferrer" aria-label={"Open " + project.name + " live website"}><ArrowUpRight /></a>
   </div>;
