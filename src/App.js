@@ -64,6 +64,10 @@ function ProjectVisual({ project }) {
 
 function App() {
   const [filter, setFilter] = useState("All");
+  const [projectSearch, setProjectSearch] = useState("");
+  const [savedProjects, setSavedProjects] = useState(() => { try { const value = JSON.parse(localStorage.getItem("portfolio:saved-projects:v1") || "[]"); return Array.isArray(value) ? value.filter(item => typeof item === "string") : []; } catch { return []; } });
+  const [savedOnly, setSavedOnly] = useState(false);
+  const [compareOpen, setCompareOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
   const [menuOpen, setMenuOpen] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -71,10 +75,16 @@ function App() {
   const [activeSection, setActiveSection] = useState("home");
   const [commandOpen, setCommandOpen] = useState(false);
 
-  const visibleProjects = useMemo(
-    () => filter === "All" ? projects : projects.filter(project => project.category === filter),
-    [filter]
-  );
+  const visibleProjects = useMemo(() => projects.filter(project => {
+    const matchesFramework = filter === "All" || project.category === filter;
+    const haystack = [project.name, project.type, project.description, ...project.stack].join(" ").toLowerCase();
+    const matchesSearch = haystack.includes(projectSearch.trim().toLowerCase());
+    const matchesSaved = !savedOnly || savedProjects.includes(project.number);
+    return matchesFramework && matchesSearch && matchesSaved;
+  }), [filter, projectSearch, savedOnly, savedProjects]);
+
+  useEffect(() => { try { localStorage.setItem("portfolio:saved-projects:v1", JSON.stringify(savedProjects)); } catch { /* Saved locally when storage is available. */ } }, [savedProjects]);
+  const toggleSavedProject = number => setSavedProjects(current => current.includes(number) ? current.filter(item => item !== number) : [...current, number]);
 
   useEffect(() => {
     const updateProgress = () => {
@@ -209,16 +219,18 @@ function App() {
             <div className="section-heading work-heading"><div><span className="section-kicker">03 / SELECTED WORK</span><h2>Things I've<br /><em>been building.</em></h2></div><p>Explore the product decisions, implementation details, and technical challenges behind each project.</p></div>
             <div className="project-toolbar"><div className="filter-group" role="group" aria-label="Filter projects by framework">
               {["All", "React", "Next.js"].map(option => <button key={option} className={filter === option ? "selected" : ""} onClick={() => setFilter(option)} aria-pressed={filter === option}>{option}<span>{option === "All" ? projects.length : projects.filter(project => project.category === option).length}</span></button>)}
-            </div><span className="project-count">SHOWING {visibleProjects.length} PROJECT{visibleProjects.length === 1 ? "" : "S"}</span></div>
+            </div><label className="project-search"><span>⌕</span><input value={projectSearch} onChange={event => setProjectSearch(event.target.value)} placeholder="Search projects or tech…" aria-label="Search projects or technologies" /></label><div className="project-toolbar-actions"><button className={savedOnly ? "active" : ""} onClick={() => setSavedOnly(value => !value)} aria-pressed={savedOnly}>♥ Saved ({savedProjects.length})</button><button className={compareOpen ? "active" : ""} onClick={() => setCompareOpen(value => !value)} aria-expanded={compareOpen}>⇄ Compare stack</button></div><span className="project-count">SHOWING {visibleProjects.length} / 03</span></div>
             <div className="project-grid">
               {visibleProjects.map(project => <article className="project-card" key={project.number}>
-                <ProjectVisual project={project} />
+                <div className="project-visual-wrap"><ProjectVisual project={project} /><button className={"project-save " + (savedProjects.includes(project.number) ? "is-saved" : "")} onClick={() => toggleSavedProject(project.number)} aria-label={(savedProjects.includes(project.number) ? "Remove " : "Save ") + project.name}>{savedProjects.includes(project.number) ? "♥ Saved" : "♡ Save project"}</button></div>
                 <div className="project-meta"><span>{project.type}</span><span>{project.category.toUpperCase()}</span></div>
                 <h3>{project.name}</h3><p>{project.description}</p>
                 <div className="tag-row project-tags">{project.stack.map(item => <span key={item}>{item}</span>)}</div>
                 <div className="project-links"><button onClick={() => setSelectedProject(project)}>Case study <ArrowUpRight /></button><a href={project.demo} target="_blank" rel="noreferrer">Live demo <ArrowUpRight /></a><a href={project.repo} target="_blank" rel="noreferrer">Source code <ArrowUpRight /></a></div>
               </article>)}
             </div>
+            {compareOpen && <div className="project-compare"><div><span className="section-kicker">A QUICK TECHNICAL COMPARISON</span><h3>Different problems. Different tools.</h3></div><div className="compare-table-wrap"><table><thead><tr><th>Project</th><th>Framework</th><th>Core focus</th><th>State / data</th></tr></thead><tbody>{projects.map(project => <tr key={project.number}><td>{project.name}</td><td>{project.category}</td><td>{project.type}</td><td>{project.stack.filter(item => /zustand|context|tanstack|chakra|supabase/i.test(item)).join(" · ") || "Component state"}</td></tr>)}</tbody></table></div></div>}
+            {visibleProjects.length === 0 && <div className="project-empty">No projects match that search. Try another name or technology.</div>}
             <div className="all-work-link"><a href={links.github} target="_blank" rel="noreferrer">Explore more on GitHub <ArrowUpRight /></a></div>
           </div>
         </section>
