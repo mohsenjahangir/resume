@@ -35,6 +35,15 @@ const projects = [
     challenge: "Create a cohesive shopping journey from product discovery through cart and wishlist management.",
     decisions: ["Added recently viewed products and product size guidance to support product evaluation.", "Made cart state more actionable with shipping progress, save-for-later, and clear-cart confirmation.", "Added export actions for cart and wishlist data."],
     highlights: ["Product size guide", "Recently viewed products", "Shipping progress", "Save for later", "Cart and wishlist utilities"]
+  },
+  {
+    number: "04", name: "AI News Telegram Automation", category: "Automation", type: "AI-powered news publishing pipeline",
+    description: "An automated editorial pipeline that turns AI-industry RSS coverage into concise, source-grounded Telegram posts, with AI-assisted writing, media processing, and scheduled publishing.",
+    stack: ["Python 3.12", "Gemini API", "Cloudflare Workers AI", "GitHub Actions", "Telegram Bot API", "FFmpeg"],
+    tone: "violet", demo: "https://t.me/FuckingAINews", preview: "https://github.com/mohsenjahangir/ai-news-telegram", repo: "https://github.com/mohsenjahangir/ai-news-telegram",
+    challenge: "Build a low-cost, hands-off publishing workflow that discovers relevant AI news, avoids duplicate stories, produces engaging but evidence-grounded summaries, and publishes media-rich posts to a public Telegram channel.",
+    decisions: ["Aggregated AI-industry coverage from RSS and Atom feeds, then ranked stories by relevance and recency while tracking previously published URLs.", "Used Gemini for editorial summaries with Cloudflare Workers AI as a fallback, and constrained summaries to the supplied publisher headline and description to reduce unsupported claims.", "Designed a media pipeline that prioritizes relevant rights-cleared assets, uses generated artwork as a fallback, and processes video with FFmpeg before Telegram delivery.", "Automated publishing through GitHub Actions with scheduled and manual runs, while persisting publication and writing-history data to reduce duplicates and repetitive copy."],
+    highlights: ["RSS / Atom news aggregation", "AI-assisted editorial summaries", "Gemini + Cloudflare fallback", "Duplicate-story prevention", "Rights-aware media selection", "FFmpeg video processing", "Scheduled Telegram publishing"]
   }
 ];
 
@@ -56,8 +65,8 @@ function LinkedinIcon() {
 }
 function ProjectVisual({ project }) {
   return <div className={"project-visual " + project.tone}>
-    <img src={"https://image.thum.io/get/maxAge/0/width/1600/crop/1000/noanimate/" + project.demo} alt={project.name + " website preview"} loading="lazy" />
-    <span className="visual-number">{project.number} / 03</span>
+    <img src={"https://image.thum.io/get/maxAge/0/width/1600/crop/1000/noanimate/" + (project.preview || project.demo)} alt={project.name + " website preview"} loading="lazy" />
+    <span className="visual-number">{project.number} / 04</span>
     <a className="visual-open" href={project.demo} target="_blank" rel="noreferrer" aria-label={"Open " + project.name + " live website"}><ArrowUpRight /></a>
   </div>;
 }
@@ -218,8 +227,8 @@ function App() {
           <div className="section-wrap">
             <div className="section-heading work-heading"><div><span className="section-kicker">03 / SELECTED WORK</span><h2>Things I've<br /><em>been building.</em></h2></div><p>Explore the product decisions, implementation details, and technical challenges behind each project.</p></div>
             <div className="project-toolbar"><div className="filter-group" role="group" aria-label="Filter projects by framework">
-              {["All", "React", "Next.js"].map(option => <button key={option} className={filter === option ? "selected" : ""} onClick={() => setFilter(option)} aria-pressed={filter === option}>{option}<span>{option === "All" ? projects.length : projects.filter(project => project.category === option).length}</span></button>)}
-            </div><label className="project-search"><span>⌕</span><input value={projectSearch} onChange={event => setProjectSearch(event.target.value)} placeholder="Search projects or tech…" aria-label="Search projects or technologies" /></label><div className="project-toolbar-actions"><button className={savedOnly ? "active" : ""} onClick={() => setSavedOnly(value => !value)} aria-pressed={savedOnly}>♥ Saved ({savedProjects.length})</button><button className={compareOpen ? "active" : ""} onClick={() => setCompareOpen(value => !value)} aria-expanded={compareOpen}>⇄ Compare stack</button></div><span className="project-count">SHOWING {visibleProjects.length} / 03</span></div>
+              {["All", "React", "Next.js", "Automation"].map(option => <button key={option} className={filter === option ? "selected" : ""} onClick={() => setFilter(option)} aria-pressed={filter === option}>{option}<span>{option === "All" ? projects.length : projects.filter(project => project.category === option).length}</span></button>)}
+            </div><label className="project-search"><span>⌕</span><input value={projectSearch} onChange={event => setProjectSearch(event.target.value)} placeholder="Search projects or tech…" aria-label="Search projects or technologies" /></label><div className="project-toolbar-actions"><button className={savedOnly ? "active" : ""} onClick={() => setSavedOnly(value => !value)} aria-pressed={savedOnly}>♥ Saved ({savedProjects.length})</button><button className={compareOpen ? "active" : ""} onClick={() => setCompareOpen(value => !value)} aria-expanded={compareOpen}>⇄ Compare stack</button></div><span className="project-count">SHOWING {visibleProjects.length} / 04</span></div>
             <div className="project-grid">
               {visibleProjects.map(project => <article className="project-card" key={project.number}>
                 <div className="project-visual-wrap"><ProjectVisual project={project} /><button className={"project-save " + (savedProjects.includes(project.number) ? "is-saved" : "")} onClick={() => toggleSavedProject(project.number)} aria-label={(savedProjects.includes(project.number) ? "Remove " : "Save ") + project.name}>{savedProjects.includes(project.number) ? "♥ Saved" : "♡ Save project"}</button></div>
