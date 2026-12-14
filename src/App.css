@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root{--bg:#0b0e13;--panel:#11161e;--panel-2:#151c26;--text:#f2f5f8;--muted:#9aa6b5;--line:rgba(207,220,235,.13);--blue:#6c9dff;--cyan:#83e5dc;--mono:'DM Mono',monospace;--sans:'Manrope',Arial,sans-serif}
 *{box-sizing:border-box}
@@ -251,3 +250,8 @@ kbd{font-family:var(--mono);padding:3px 5px;border:1px solid var(--line);color:#
   .project-visual{height:310px;padding:12px}
   .project-visual img{object-fit:contain;object-position:center}
 }
+
+.project-visual-fallback{width:100%;height:100%;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;padding:26px;background:linear-gradient(145deg,#141c28,#0e141d)}
+.project-visual-fallback strong{font-size:22px;letter-spacing:-.04em}.project-visual-fallback span{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted)}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+:focus-visible{outline:2px solid var(--cyan);outline-offset:3px}
